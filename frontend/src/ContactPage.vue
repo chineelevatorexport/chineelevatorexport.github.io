@@ -11,7 +11,7 @@ import WhatsAppInquiry from './WhatsAppInquiry.vue'
 import { whatsappInquiryCopy } from './whatsapp-inquiry-data'
 
 const { locale, text, changeLanguage } = useSiteLanguage(contactCopy)
-const fields = ['contact_name', 'email', 'whatsapp', 'country', 'project_name', 'project_address', 'quantity']
+const fields = ['contact_name', 'email', 'whatsapp', 'country', 'project_name', 'quantity']
 const emptyForm = () => Object.fromEntries(fields.map(field => [field, '']))
 const form = reactive(emptyForm())
 const fieldErrors = ref({})
@@ -109,6 +109,7 @@ async function startAnother() {
     </header>
 
     <main class="contact-main page-width">
+      <OperatorContact :locale="locale" />
       <section class="contact-intro" aria-labelledby="contact-heading">
         <p class="section-kicker">{{ text.eyebrow }}</p>
         <h1 id="contact-heading"><span v-for="line in text.heading" :key="line">{{ line }}</span></h1>
@@ -167,12 +168,6 @@ async function startAnother() {
                 <p v-if="fieldErrors.project_name" id="project-error" class="field-error">{{ text.validation.project_name }}</p>
               </div>
 
-              <div class="contact-field">
-                <label for="contact-address">{{ text.project_address }} <span class="required-mark">*</span></label>
-                <input id="contact-address" v-model="form.project_address" name="project_address" type="text" required maxlength="500" :placeholder="text.addressPlaceholder" :aria-invalid="!!fieldErrors.project_address" :aria-describedby="fieldErrors.project_address ? 'address-error' : undefined" @input="clearErrors('project_address')">
-                <p v-if="fieldErrors.project_address" id="address-error" class="field-error">{{ text.validation.project_address }}</p>
-              </div>
-
               <div class="privacy-agreement">
                 <button class="privacy-open" type="button" @click="privacyDialog.open()">{{ text.privacyOpen }} <span aria-hidden="true">↗</span></button>
                 <p id="privacy-hint" class="contact-hint">{{ text.privacyHint }}</p>
@@ -197,7 +192,6 @@ async function startAnother() {
           <a class="contact-back" :href="sitePath('/')">{{ text.back }} →</a>
         </div>
       </section>
-      <OperatorContact :locale="locale" />
     </main>
     <footer class="contact-footer page-width"><span>{{ text.footer }}</span><a :href="sitePath('/privacy/')">{{ text.privacyTitle }}</a><a :href="sitePath('/')">{{ text.home }} ↗</a></footer>
     <PrivacyDialog v-if="backendAvailable" ref="privacyDialog" :locale="locale" :text="text" @accepted="acceptPrivacy" />

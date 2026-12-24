@@ -13,7 +13,6 @@ const fields = [
   { name: 'country', type: 'text', max: 100, placeholder: 'countryPlaceholder', autocomplete: 'country-name' },
   { name: 'quantity', type: 'number', placeholder: 'quantityPlaceholder' },
   { name: 'project_name', type: 'text', max: 200, placeholder: 'projectPlaceholder' },
-  { name: 'project_address', type: 'text', max: 500, placeholder: 'addressPlaceholder' },
 ]
 const form = reactive(Object.fromEntries(fields.map(field => [field.name, ''])))
 const formElement = ref(null)
@@ -55,7 +54,7 @@ watch(() => props.locale, () => { preparedUrl.value = '' })
     <form ref="formElement" class="contact-form" @submit.prevent="openWhatsApp" @input="handleInput">
       <fieldset class="contact-fields">
         <div class="whatsapp-fields">
-          <div v-for="field in fields" :key="field.name" class="contact-field" :class="{ 'whatsapp-wide': ['contact_name', 'project_name', 'project_address'].includes(field.name) }">
+          <div v-for="field in fields" :key="field.name" class="contact-field" :class="{ 'whatsapp-wide': ['contact_name', 'project_name'].includes(field.name) }">
             <label :for="`wa-${field.name}`">{{ labels[field.name] }} <span v-if="isRequired(field.name)" class="required-mark">*</span></label>
             <input :id="`wa-${field.name}`" v-model="form[field.name]" :name="field.name" :type="field.type" :required="isRequired(field.name)" :maxlength="field.max" :min="field.type === 'number' ? 1 : undefined" :max="field.type === 'number' ? 2147483647 : undefined" :step="field.type === 'number' ? 1 : undefined" :autocomplete="field.autocomplete" :placeholder="labels[field.placeholder]" :aria-describedby="['email', 'whatsapp'].includes(field.name) ? 'wa-contact-hint' : undefined">
           </div>

@@ -11,7 +11,7 @@ const backendPrivacyCopy = {
       {
         title: '一、我們收集的信息',
         paragraphs: [
-          '提交諮詢時，我們收集您填寫的個人姓名或公司名稱、郵箱地址或 WhatsApp 號碼、所屬國家、項目名稱、項目地址和所需臺數。郵箱與 WhatsApp 至少提供一項；請僅提供您有權提供、且與項目溝通有關的信息。',
+          '提交諮詢時，我們收集您填寫的個人姓名或公司名稱、郵箱地址或 WhatsApp 號碼、所屬國家、項目名稱和所需臺數。郵箱與 WhatsApp 至少提供一項；請僅提供您有權提供、且與項目溝通有關的信息。',
           '我們同時記錄諮詢提交時間、頁面語言、您閱讀和同意的隱私條款版本及相應確認時間，以管理諮詢并保留確認記錄。請勿在表單中填寫身份證件、銀行賬戶等與本次諮詢無關的信息。',
         ],
       },
@@ -68,7 +68,7 @@ const backendPrivacyCopy = {
       {
         title: '1. Information we collect',
         paragraphs: [
-          'The enquiry form collects your personal or company name, email address or WhatsApp number, country, project name, project address and required number of units. At least one contact method is required. Only provide information you are authorized to share and that is relevant to your project.',
+          'The enquiry form collects your personal or company name, email address or WhatsApp number, country, project name and required number of units. At least one contact method is required. Only provide information you are authorized to share and that is relevant to your project.',
           'We also record the submission time, page language, the privacy terms version you read and accepted, and the corresponding confirmation times. Do not enter identity documents, bank account details or other information unrelated to this enquiry.',
         ],
       },
