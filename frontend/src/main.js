@@ -1,11 +1,12 @@
 import { createApp, Fragment, h } from 'vue'
 import FloatingConsultation from './FloatingConsultation.vue'
+import MobileNavigation from './MobileNavigation.vue'
 import './international.css'
 import { pagePathname } from './site-runtime'
 
 function mountPage(Page) {
   createApp({
-    render: () => h(Fragment, null, [h(Page), h(FloatingConsultation)]),
+    render: () => h(Fragment, null, [h(Page), h(FloatingConsultation), h(MobileNavigation)]),
   }).mount('#app')
 }
 

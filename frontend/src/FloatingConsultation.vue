@@ -74,6 +74,9 @@ onBeforeUnmount(() => languageObserver?.disconnect())
 .floating-consultation svg { display: block; width: 31px; height: 31px; flex-shrink: 0; }
 .floating-consultation:hover { background: #1c3a2f; transform: translateY(-3px); box-shadow: 0 9px 28px #102b3550; }
 .floating-consultation:focus-visible { outline: 3px solid #c8ae79; outline-offset: 4px; }
+@media (max-width: 1100px) {
+  .floating-consultation { display: none; }
+}
 @media (max-width: 700px) {
   .floating-consultation {
     right: max(12px, env(safe-area-inset-right));
