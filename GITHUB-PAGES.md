@@ -4,13 +4,14 @@ Vue 3 + Vite 静态网站，包含首页、项目案例、工程服务、咨询�
 
 ## GitHub Pages
 
-- 目标仓库：`chenzile715-cloud/czl-elevator-site`（公开）。
-- 预期网址：`https://chenzile715-cloud.github.io/czl-elevator-site/`。
+- 当前主站仓库：`chineelevatorexport/chineelevatorexport.github.io`（公开）。
+- 当前主站网址：`https://chineelevatorexport.github.io/`。
+- 原展示站点保留：`https://chenzile715-cloud.github.io/czl-elevator-site/`。
 - 推送 `main` 分支后，由 `.github/workflows/pages.yml` 构建并发布。
 - GitHub 仓库 Settings → Pages 的发布来源选择 GitHub Actions。
 - 普通本地构建使用 `npm run build`，保留 Django 所需的静态路径。
 - Pages 构建使用 `npm run build:pages`，输出 `frontend/dist-pages/`。
-- `PAGES_BASE_PATH` 可指定站点子目录，默认 `/czl-elevator-site/`。
+- `PAGES_BASE_PATH` 可指定站点子目录，默认 `/`；自动部署会读取 GitHub Pages 提供的站点路径。
 - 首页、`cases/`、`services/`、`contact/`、`privacy/` 均生成独立 HTML 入口，支持直接访问和刷新。
 
 ## 咨询状态

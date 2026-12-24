@@ -28,7 +28,7 @@ const proxy = {
 
 export default defineConfig(({ command }) => ({
   plugins: [vue(), pagesEntrypoints()],
-  base: pages ? (process.env.PAGES_BASE_PATH || '/czl-elevator-site/') : command === 'build' ? '/static/frontend/' : '/',
+  base: pages ? (process.env.PAGES_BASE_PATH || '/') : command === 'build' ? '/static/frontend/' : '/',
   server: { host: '127.0.0.1', port: 5173, strictPort: true, proxy },
   preview: { host: '127.0.0.1', port: 4173, strictPort: true, proxy },
 }))
