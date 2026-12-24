@@ -5,12 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="探索電梯與自動扶梯的建築應用、項目案例以及安裝、維保和更新改造服務。" />
   <title>電梯解決方案 · 連接城市與生活</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
+  <style>
+    #app > .initial-status { box-sizing: border-box; min-height: 100svh; padding: 25vh 24px 40px; text-align: center; background: #f4f6f3; color: #294d40; font: 16px/1.8 system-ui, sans-serif; }
+    .initial-status p { max-width: 480px; margin: 0 auto 20px; }
+    .initial-status button { min-height: 48px; padding: 10px 24px; border: 1px solid #294d40; border-radius: 6px; background: #294d40; color: #fff; font: inherit; cursor: pointer; }
+  </style>
+</head>
 <body>
-  <div id="app"></div>
+  <div id="app"><div class="initial-status" role="status" aria-live="polite"><p id="initial-message">載入中…</p><button id="initial-retry" type="button" hidden>重新載入</button></div></div>
+  <script>
+    (() => {
+      const copy = {
+        zh: ['載入中…', '頁面尚未載入完成，請檢查網絡或重試。', '重新載入'],
+        en: ['Loading…', 'The page has not finished loading. Check your connection or try again.', 'Reload'],
+        ru: ['Загрузка…', 'Страница ещё не загрузилась. Проверьте соединение или повторите попытку.', 'Обновить'],
+        th: ['กำลังโหลด…', 'หน้ายังโหลดไม่เสร็จ โปรดตรวจสอบการเชื่อมต่อหรือลองอีกครั้ง', 'โหลดใหม่'],
+        ar: ['جارٍ التحميل…', 'لم يكتمل تحميل الصفحة. تحقّق من الاتصال أو حاول مجددًا.', 'إعادة التحميل'],
+        ms: ['Sedang memuatkan…', 'Halaman belum selesai dimuatkan. Semak sambungan atau cuba lagi.', 'Muat semula'],
+        vi: ['Đang tải…', 'Trang chưa tải xong. Kiểm tra kết nối hoặc thử lại.', 'Tải lại'],
+      }
+      let language = (navigator.language || 'en').split('-')[0]
+      try { language = localStorage.getItem('elevator-language') || language } catch {}
+      const text = copy[language] || copy.en
+      const message = document.getElementById('initial-message')
+      const retry = document.getElementById('initial-retry')
+      message.textContent = text[0]
+      retry.textContent = text[2]
+      retry.addEventListener('click', () => location.reload())
+      const fail = () => { message.textContent = text[1]; retry.hidden = false }
+      const timer = setTimeout(fail, 12000)
+      window.__siteLoading = { fail, clear: () => clearTimeout(timer) }
+    })()
+  </script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
