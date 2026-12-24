@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import PrivacyContent from './PrivacyContent.vue'
 import { PRIVACY_VERSION } from './privacy-data'
+import { backendAvailable } from './site-runtime'
 
 const props = defineProps({ locale: { type: String, required: true }, text: { type: Object, required: true } })
 const emit = defineEmits(['accepted'])
@@ -45,6 +46,11 @@ function close() {
 
 async function confirm() {
   if (!reachedEnd.value || confirming.value) return
+  if (!backendAvailable) {
+    emit('accepted')
+    close()
+    return
+  }
   confirming.value = true
   networkError.value = false
   try {

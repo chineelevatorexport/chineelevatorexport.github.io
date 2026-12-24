@@ -1,5 +1,5 @@
 <script setup>
-import { sitePath, backendAvailable, unavailableContact } from './site-runtime'
+import { sitePath, backendAvailable } from './site-runtime'
 import { computed, nextTick, reactive, ref } from 'vue'
 import { contactCopy } from './contact-data'
 import { useSiteLanguage } from './use-site-language'
@@ -7,6 +7,8 @@ import PrivacyDialog from './PrivacyDialog.vue'
 import { PRIVACY_VERSION } from './privacy-data'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 import OperatorContact from './OperatorContact.vue'
+import WhatsAppInquiry from './WhatsAppInquiry.vue'
+import { whatsappInquiryCopy } from './whatsapp-inquiry-data'
 
 const { locale, text, changeLanguage } = useSiteLanguage(contactCopy)
 const fields = ['contact_name', 'email', 'whatsapp', 'country', 'project_name', 'project_address', 'quantity']
@@ -110,17 +112,13 @@ async function startAnother() {
       <section class="contact-intro" aria-labelledby="contact-heading">
         <p class="section-kicker">{{ text.eyebrow }}</p>
         <h1 id="contact-heading"><span v-for="line in text.heading" :key="line">{{ line }}</span></h1>
-        <p class="contact-lead">{{ backendAvailable ? text.introduction : (unavailableContact[locale] || unavailableContact.en) }}</p>
+        <p class="contact-lead">{{ backendAvailable ? text.introduction : (whatsappInquiryCopy[locale] || whatsappInquiryCopy.en).intro }}</p>
         <div v-if="backendAvailable" class="contact-steps"><div v-for="(step, index) in text.steps" :key="index"><span>0{{ index + 1 }}</span><div><h2>{{ step[0] }}</h2><p>{{ step[1] }}</p></div></div></div>
         <a class="contact-cases" :href="sitePath('/cases/')">{{ text.cases }}<span aria-hidden="true">↗</span></a>
       </section>
 
       <section id="consultation-form" class="contact-panel" tabindex="-1" :aria-label="text.formTitle">
-        <div v-if="!backendAvailable" class="contact-panel-heading" role="status">
-          <h2>{{ text.formTitle }}</h2>
-          <p>{{ unavailableContact[locale] || unavailableContact.en }}</p>
-          <a class="contact-cases" :href="sitePath('/cases/')">{{ text.cases }} <span aria-hidden="true">↗</span></a>
-        </div>
+        <WhatsAppInquiry v-if="!backendAvailable" :locale="locale" :labels="text" />
         <template v-else-if="!submitted">
           <div class="contact-panel-heading"><span class="contact-panel-number">01 / ENQUIRY</span><h2>{{ text.formTitle }}</h2><p>{{ text.formIntro }}</p></div>
           <form ref="formElement" class="contact-form" :aria-busy="submitting" @submit.prevent="submit">

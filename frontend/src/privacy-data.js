@@ -1,6 +1,9 @@
-export const PRIVACY_VERSION = '2026-12-21.1'
+import { isStaticSite } from './site-runtime'
+import { whatsappPrivacyCopy } from './whatsapp-inquiry-data'
 
-export const privacyCopy = {
+export const PRIVACY_VERSION = isStaticSite ? '2026-12-24.1' : '2026-12-21.1'
+
+const backendPrivacyCopy = {
   zh: {
     versionLabel: '條款版本：',
     introduction: '本網站運營方（以下簡稱“我們”）重視您的隱私。本條款說明您瀏覽本網站或提交項目諮詢時，我們如何收集、使用、保存和保護相關信息。請在提交前仔細閱讀，并自主決定是否同意。',
@@ -116,3 +119,4 @@ export const privacyCopy = {
     contactNote: 'For privacy questions or requests, contact the website operator through your existing email or WhatsApp conversation with us. You may also describe your privacy enquiry through this website’s contact page.',
   },
 }
+export const privacyCopy = isStaticSite ? whatsappPrivacyCopy : backendPrivacyCopy
