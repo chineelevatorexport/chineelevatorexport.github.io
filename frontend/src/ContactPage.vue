@@ -6,6 +6,7 @@ import { useSiteLanguage } from './use-site-language'
 import PrivacyDialog from './PrivacyDialog.vue'
 import { PRIVACY_VERSION } from './privacy-data'
 import LanguageSwitcher from './LanguageSwitcher.vue'
+import OperatorContact from './OperatorContact.vue'
 
 const { locale, text, changeLanguage } = useSiteLanguage(contactCopy)
 const fields = ['contact_name', 'email', 'whatsapp', 'country', 'project_name', 'project_address', 'quantity']
@@ -198,6 +199,7 @@ async function startAnother() {
           <a class="contact-back" :href="sitePath('/')">{{ text.back }} →</a>
         </div>
       </section>
+      <OperatorContact :locale="locale" />
     </main>
     <footer class="contact-footer page-width"><span>{{ text.footer }}</span><a :href="sitePath('/privacy/')">{{ text.privacyTitle }}</a><a :href="sitePath('/')">{{ text.home }} ↗</a></footer>
     <PrivacyDialog v-if="backendAvailable" ref="privacyDialog" :locale="locale" :text="text" @accepted="acceptPrivacy" />
